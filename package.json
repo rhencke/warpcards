@@ -1,0 +1,22 @@
+{
+  "name": "warpcards",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A HyperCard homage — paint and program on cards. Offline-first PWA in Elm.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "elm-format src --yes",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "elm": "^0.19.1-6",
+    "elm-format": "^0.8.8",
+    "vite": "^8.1.0",
+    "vite-plugin-elm": "^3.0.1",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}
