@@ -25,7 +25,16 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # Elm 0.19.1 intermittently crashes on exit in CI with
+      # "thread blocked indefinitely in an MVar operation" — it compiles fine,
+      # then the GHC runtime deadlocks. Retry so a flaky roll never fails a deploy.
+      - name: Build (retry flaky Elm/GHC MVar crash)
+        run: |
+          for i in 1 2 3; do
+            npm run build && exit 0
+            echo "::warning::build attempt $i failed (likely the flaky Elm MVar crash); retrying"
+          done
+          exit 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
