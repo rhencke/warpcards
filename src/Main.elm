@@ -3,10 +3,10 @@ module Main exposing (main)
 {-| Warpcards — ground floor.
 
 A homage to HyperCard, built as an offline-first PWA. This is the foundation:
-an empty, installable, offline page that renders nothing but a full-viewport
-classic-Mac gray surface.
+an installable, offline page that renders a single blank card, centered on the
+graphite desktop.
 
-The card model, paint layer, and JavaScript scripting all come later — see
+The card model, paint layer, and block scripting all come later — see
 CLAUDE.md for the north star and roadmap. Keep effects behind ports so this
 stays a pure Elm program.
 
@@ -14,7 +14,7 @@ stays a pure Elm program.
 
 import Browser
 import Html exposing (Html, div)
-import Html.Attributes exposing (style)
+import Html.Attributes exposing (class)
 
 
 main : Program () Model Msg
@@ -69,17 +69,18 @@ subscriptions _ =
 view : Model -> Browser.Document Msg
 view _ =
     { title = "Warpcards"
-    , body = [ desktop ]
+    , body = [ surface ]
     }
 
 
-{-| The (currently empty) Warpcards surface: classic-Mac gray, edge to edge.
+{-| The graphite "desktop" with a single blank card centered on it.
+
+The card's aspect ratio and orientation (portrait vs. landscape) are handled in
+CSS — it follows the device via an orientation media query, fit and centered with
+Material-style elevation. No model state yet; just the view.
+
 -}
-desktop : Html Msg
-desktop =
-    div
-        [ style "position" "fixed"
-        , style "inset" "0"
-        , style "background" "#808080"
-        ]
-        []
+surface : Html Msg
+surface =
+    div [ class "wc-surface" ]
+        [ div [ class "wc-card" ] [] ]

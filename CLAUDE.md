@@ -2,6 +2,10 @@
 
 Guidance for future Claude Code sessions in this repo.
 
+> **Wishlist / backlog:** see [WISHLIST.md](./WISHLIST.md). When Robert rattles off things he
+> wants, append them to its **Inbox**, then sort. That file is the capture surface for the
+> evolving vision; this file holds what's **decided**.
+
 ## What this is
 
 **Warpcards** is a homage to **HyperCard**, built as an **offline-only, installable PWA**
@@ -13,8 +17,9 @@ in **Elm**. Like the original, it deliberately **blends painting and programming
   **high-DPI, full color**.
 - **Paint tools**, HyperCard-style, on a per-card / per-background paint layer.
 - **Object model**: Stack → Background → Card → Buttons / Fields.
-- **The scripting language is JavaScript.** Eventually Warpcards (an Elm app) must
-  **host and run user-authored JS** — sandboxed, via ports.
+- **Scripting is block-based** (touch-first; *not* JavaScript — typing code on a phone is the
+  pain to avoid). Blocks are **data interpreted in pure Elm** — no JS engine to host. See
+  [WISHLIST.md](./WISHLIST.md) for the fuller design.
 - **Local-first persistence** (IndexedDB). No server. Stacks import/export.
 
 ## Architecture principle: effects via ports
@@ -35,7 +40,7 @@ classic-Mac gray viewport.
 1. Render the fixed-aspect **card frame**; pick portrait/landscape from the viewport.
 2. **Object model** + a minimal card you can navigate.
 3. **Paint layer** (HTML canvas via ports).
-4. **JS scripting host** (sandboxed, via ports).
+4. **Block scripting** — touch-first editor + a pure-Elm interpreter over the block AST.
 5. **Persistence** (IndexedDB) + stack import/export.
 
 ## Dev

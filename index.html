@@ -3,17 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#808080" />
+    <meta name="theme-color" content="#cfcfcf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1b1d" media="(prefers-color-scheme: dark)" />
     <title>Warpcards</title>
     <style>
-      /* Classic Mac mid-gray, edge to edge, no white flash before Elm boots. */
+      /* --- Graphite design tokens (seed of the hand-built M3 token system) --- */
+      :root {
+        --wc-margin: 16px;
+        --md-sys-color-surface: #cfcfcf; /* light graphite "desktop" */
+        --md-sys-color-card: #ffffff; /* the blank card (paper) */
+        --md-sys-shape-card: 16px;
+        --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --md-sys-color-surface: #1b1b1d; /* dark graphite (dark-first) */
+          --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.6), 0 3px 8px 1px rgba(0, 0, 0, 0.4);
+        }
+      }
+
       html,
       body {
         margin: 0;
         height: 100%;
-        background: #808080;
+        background: var(--md-sys-color-surface);
         overflow: hidden;
         overscroll-behavior: none;
+      }
+
+      /* The graphite desktop the card sits on. */
+      .wc-surface {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: var(--md-sys-color-surface);
+      }
+
+      /* A blank card: HyperCard aspect, oriented to the device, fit + centered, elevated.
+         Available space subtracts safe-area insets (S25 punch-hole / gesture bar). */
+      .wc-card {
+        --avail-w: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 2 * var(--wc-margin));
+        --avail-h: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2 * var(--wc-margin));
+        aspect-ratio: 512 / 342; /* landscape: device wider than tall */
+        width: min(var(--avail-w), calc(var(--avail-h) * 512 / 342));
+        background: var(--md-sys-color-card);
+        border-radius: var(--md-sys-shape-card);
+        box-shadow: var(--md-sys-elevation-1);
+      }
+
+      @media (orientation: portrait) {
+        .wc-card {
+          aspect-ratio: 342 / 512; /* portrait: device taller than wide */
+          width: min(var(--avail-w), calc(var(--avail-h) * 342 / 512));
+        }
       }
     </style>
   </head>
