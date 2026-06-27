@@ -20,6 +20,7 @@ _Empty — everything below has been filed._
 - Offline-only, installable **PWA**; phone + desktop. **Primary target: Samsung Galaxy S25 — design phone-first.** (decided)
 - Lives at **rhencke.github.io/warpcards**. (decided)
 - **MVP = a grey blank screen, installable offline.** ✅ live now. (MVP)
+- **Silent hot-swap updates when online** — no prompts/toasts; the app auto-updates to the latest deploy in the background (service-worker `autoUpdate`). Today: swaps on the next online open. Want: also poll while the app is *open* so it swaps without reopening. (decided)
 - Local-first persistence (IndexedDB); stacks import/export. (later)
 
 ## The big idea

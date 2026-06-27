@@ -30,6 +30,13 @@
         overflow: hidden;
         overscroll-behavior: none;
       }
+      /* Pin the root to the viewport so a non-standalone browser (address bar /
+         dynamic toolbar, or a windowed desktop browser) can't introduce a scroll. */
+      body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+      }
 
       /* The graphite desktop the card sits on. */
       .wc-surface {
